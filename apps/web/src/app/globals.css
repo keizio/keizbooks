@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-canvas: #f7f7f5;
+  --color-paper: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-raised: #fbfbfa;
+  --color-ink: #14161a;
+  --color-ink-soft: #23262d;
+  --color-line: #e5e4df;
+  --color-line-strong: #d2d1cb;
+  --color-muted: #5b6068;
+
+  /* One accent. Used for links, focus and selection — not decoration. */
+  --color-brand: #2856d9;
+  --color-brand-deep: #1e3fa6;
+  --color-brand-soft: #eef2fc;
+
+  /* Status. Text tones only, never decorative fills. */
+  --color-mint: #0b7a5c;
+  --color-mint-soft: #e7f5ef;
+  --color-amber: #8a4b08;
+  --color-amber-soft: #fbf1e4;
+  --color-rose: #b01c3f;
+  --color-rose-soft: #fbeef1;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Controls 8px, panels 12px, dialogs 16px. */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  /* Type scale. 14px is the UI floor; 12px is metadata only. */
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.35;
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.6;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.4;
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.2;
+
+  --shadow-panel: 0 1px 2px rgba(20, 22, 26, 0.04);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: white;
+  }
+  * {
+    border-color: var(--color-line);
+  }
+  :where(a, button, [role='button'], input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--color-brand) 75%, transparent);
+    outline-offset: 2px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] .details-chevron {
+    transform: rotate(180deg);
+  }
+  details.faq-item[open] {
+    background: var(--color-paper);
+  }
+}
+
+@layer utilities {
+  .font-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  /* Panels group real records. No shadow by default. */
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .select-chevron {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b6068' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+  .skeleton {
+    background: rgba(20, 22, 26, 0.06);
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
